@@ -5,6 +5,55 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+### Added
+- CI workflows for SonarQube code analysis, Trivy dependency vulnerability scanning, and Gitleaks secret scanning.
+- CrowdSec management interface for firewalls and clusters, including installation, status, Console enrollment, collections, decisions, alerts, Machines, Bouncers, and service actions.
+- CrowdSec Local API and Machine modes, including cluster role transitions and manually configured external Local APIs.
+- CrowdSec Firewall Bouncer blocking statistics and collection acquisition log-path management.
+- Reusable plugin parameter dialogs, used by CrowdSec and Suricata.
+- FWCloud exports show a confirmation explaining which credentials are omitted and which need to be reconfigured after import.
+- The compilation log offers a comparison with the installed policy, including node selection for clusters.
+- Read-only user role with assigned FWCloud access, available when creating or editing users, and a visible read-only access indicator.
+- Read-only restrictions across policy, object, interface and VPN editors and context menus, preserving supported viewing and navigation actions while disabling editing, compilation, installation and configuration changes.
+- Audit log event category filter (compilation, installation, creation, modification, deletion, login, logout and other) with multiple selection; entries without a category are shown as Unclassified.
+- Audit logs now show authentication outcomes and identify unauthenticated login and logout events.
+- Audit log calendar-day and custom date/time range filters in the browser's local timezone, sent to the API as inclusive UTC boundaries.
+- Audit log FWCloud, firewall and cluster filters accept a name, a numeric ID or `Name (ID)`, keeping history available after renaming or deletion.
+- Audit log outcome filter and resource history links, hidden unless `auditLogStructuredSearch` is enabled in `assets/config/config.json`.
+- Server-side sorting of the audit log table by start and end timestamps.
+- Default-enabled audit log filter to hide confirmation token requests, remembered with the other filters.
+- OpenVPN, WireGuard and IPsec server context menus now offer a **Show clients list** action that displays the clients' certificate common names and configured IPs, with a CSV download in the dialog.
+- Firewall and cluster menus provide policy script history, script content and comparisons, including a comparison of the current compiled policy with the installed policy on a selected node.
+- Policy script backup retention settings and cleanup are available for firewalls and clusters; cleanup runs after successful installations.
+- Cluster policy installation supports selecting the node order, checking connections and displaying per-node installation and recovery results.
+- FWCloud imports show a warning when encrypted credentials could not be migrated. The dialog lists affected resources with their IDs in parentheses, identifies regenerated WireGuard keys, and lets users open the imported FWCloud directly.
+
+### Changed
+- Policy grid rendering now uses variable-height virtualization for improved performance on large rule sets.
+- Updated Angular framework and CLI patch releases, transitive security overrides, and explicit Markdown and zone runtime dependencies to resolve known npm vulnerabilities.
+- Updated the `beasties` override and its dependencies to address npm security advisories.
+- Only administrators can manually take control of a locked FWCloud. For managers, FWClouds are locked automatically when opened and unlocked when leaving. Read-only users can view FWClouds without locking them.
+- The audit log category selector shows the selected categories as chips, stays readable across themes, has no search box and labels its select-all checkbox as "All".
+- OpenVPN history supports local and UTC date display and filters based on exact instants.
+- Updated transitive dependencies to address npm security advisories.
+
+### Fixed
+- Plugin installation messages now resolve localized plugin names correctly, including identifiers with hyphens.
+- Firewall access credential dialog fields no longer cause horizontal scrolling.
+- DNS object name fields now use the correct Hostname label.
+- WireGuard configurations can be opened even when keys are missing.
+- Policy history closes on errors and reports missing Agent or SSH connection settings.
+- Cluster policy status indicators preserve pending installation state across node updates.
+- CrowdSec Bouncer success messages retain their content in cluster installation logs.
+- FWCloud lock handling now ignores stale responses after switching clouds and serializes lock requests to prevent acquisition and release races.
+- The FWCloud selector and its dropdown in the user form now have opaque backgrounds for readability.
+- Audit log JSON export downloads every entry matching the active filters in a single file, fetched in batches with progress, cancellation and consistency checks.
+- Audit log date and time filters use the 24-hour format, keep invalid typed times visible without broadening the query, and preserve the selected seconds and milliseconds.
+- Copying and pasting several filter or NAT policy rules keeps the order in which they appear in the policy, whatever the order in which they were selected. In every policy grid, Ctrl+V and Ctrl+Shift+V now paste below the last and above the first selected rule in the policy instead of the last and first rule clicked.
+- Policy installation, recovery and backup cleanup logs show the correct node state and report when recovery or cleanup is unavailable.
+- VPN client block state is updated after API confirmation.
+
 
 ## [2.5.6] - 2026-08-26
 ### Changed

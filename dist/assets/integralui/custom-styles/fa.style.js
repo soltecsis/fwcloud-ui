@@ -33,6 +33,10 @@ export const FaStyle = css`
   content: "\\f1c9";
   }
 
+  .fa-code-compare:before {
+  content: "\\e13a";
+  }
+
   .fa-plus:before {
     content: "\\f067";
   }
@@ -47,6 +51,10 @@ export const FaStyle = css`
 
   .fa-eye:before {
     content: "\\f06e";
+  }
+
+  .fa-history:before {
+    content: "\\f1da";
   }
 
   .fa-download:before {
@@ -99,6 +107,10 @@ export const FaStyle = css`
   
   .fa-snowflake:before {
     content: "\\f2dc"; font-size: 17px !important;
+  }
+
+  .fa-list:before {
+    content: "\\f03a";
   }
 
   .fa-list-alt {
