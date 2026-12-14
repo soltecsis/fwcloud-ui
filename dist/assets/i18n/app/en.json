@@ -71,7 +71,40 @@
     "MSG_CLOUD_SELECT": "Select FWCloud",
     "MSG_CLOUD_EXPORT": {
       "TITLE": "Exporting FWCloud",
-      "TEXT": "A file is being generated with the data of the selected FWCloud, it will be downloaded to your PC automatically, please wait a few seconds."
+      "TEXT": "A file is being generated with the data of the selected FWCloud, it will be downloaded to your PC automatically, please wait a few seconds.",
+      "WARNING": {
+        "TITLE": "Export FWCloud",
+        "TEXT": "The exported file omits credentials encrypted with this console's encryption key. The console generates new WireGuard keys on import. Reconfigure any affected SSH credentials, FWCloud-Agent API keys and IPSec pre-shared keys."
+      }
+    },
+    "MSG_CLOUD_IMPORT_WARNINGS": {
+      "TITLE": "FWCloud imported — Additional configuration required",
+      "SUMMARY": "FWCloud imported successfully, but some encrypted credentials could not be migrated.",
+      "RESOURCES": "Affected items ({{ count }})",
+      "ITEM": "Item",
+      "AFFECTED_CREDENTIALS": "Affected credentials",
+      "REGENERATED": "regenerated",
+      "WIREGUARD_RECOVERY": "Restore or regenerate the missing WireGuard keys through the FWCloud API.",
+      "NO_NAME": "Unnamed",
+      "TYPES": {
+        "FIREWALL": "Firewall",
+        "CLUSTER_NODE": "Cluster node",
+        "CLUSTER": "Cluster",
+        "WIREGUARD": "WireGuard configuration",
+        "IPSEC": "IPSec configuration",
+        "OTHER": "Resource ({{ type }})",
+        "UNNAMED": "Resource"
+      },
+      "CREDENTIALS": {
+        "SSH_USERNAME": "SSH username",
+        "SSH_PASSWORD": "SSH password",
+        "AGENT_API_KEY": "FWCloud-Agent API key",
+        "WIREGUARD_KEYS": "WireGuard keys",
+        "IPSEC_PSK": "IPSec pre-shared key (PSK)",
+        "OTHER": "Other encrypted credential ({{ name }})",
+        "UNNAMED": "Other encrypted credential"
+      },
+      "OPEN": "Open FWCloud"
     },
     "MSG_CLOUD_DB_BACKUP": {
       "TITLE": "Performing a backup",
@@ -273,11 +306,48 @@
   },
   "COMPILE": {
     "COMP_ERROR": "Error in <strong>compilation</strong> of {{ name }}: {{ error }}",
-    "COMP_START": "Starting <strong>compilation</strong> of {{ name }}`",
+    "COMP_START": "Starting <strong>compilation</strong> of {{ name }}",
     "COMP_SUCCESS": "Success in <strong>compilation</strong> of {{ name }}",
+    "COMP_CLUSTER_SUCCESS": "Cluster '{{ name }}' compiled successfully",
+    "COMP_FIREWALL_SUCCESS": "Firewall '{{ name }}' compiled successfully",
+    "POLICY_NODE_SUCCESS": "Firewall policy for cluster node '{{ name }}' installed successfully",
+    "POLICY_FIREWALL_SUCCESS": "Firewall policy for '{{ name }}' installed successfully",
+    "POLICY_CLUSTER_SUCCESS": "Firewall policy installed successfully on all nodes of cluster '{{ name }}'",
+    "POLICY_CLEANUP_START": "Starting policy script backup cleanup",
+    "POLICY_CLEANUP_COUNT": "Deleted {{ count }} policy script backups on '{{ name }}'",
+    "POLICY_CLEANUP_FINISH": "Policy script backup cleanup finished",
+    "POLICY_CLEANUP_NODE_START": "Starting policy script backup cleanup on '{{ name }}'",
+    "POLICY_CLEANUP_NODE_FINISH": "Policy script backup cleanup finished on '{{ name }}'",
+    "POLICY_CLEANUP_CONNECTION_WARNING": "Could not connect to '{{ name }}' for policy script backup cleanup",
+    "POLICY_CLEANUP_UNAVAILABLE_WARNING": "Policy script backup service not available, update FWCloud-Agent on '{{ name }}'",
+    "POLICY_LEGACY_RECOVERY_WARNING": "Automatic policy recovery is unavailable on node '{{ name }}' with this agent version",
     "CONTINUE": "Continue process",
     "RETRY": "Retry",
     "GEN_ERROR": "The process has finished with errors",
+    "POLICY_RECOVERY_RESTORED": "Firewall policy installation failed, previous policies have been restored on all affected nodes",
+    "POLICY_RECOVERY_PARTIAL": "The new policy installation failed. Restoration of the previous policy could not be confirmed on all affected nodes. Check the log before continuing.",
+    "POLICY_RECOVERY_UNKNOWN": "The policy installation could not be completed and the recovery status could not be confirmed. Check the log before continuing.",
+    "POLICY_OUTPUT_UNCONFIRMED": "The complete policy operation log could not be confirmed",
+    "CLUSTER_ORDER_TITLE": "Installation order",
+    "CLUSTER_ORDER_HELP": "Choose the cluster nodes installation order",
+    "CLUSTER_ORDER_MASTER": "master",
+    "CLUSTER_ORDER_UP": "Move node up",
+    "CLUSTER_ORDER_DOWN": "Move node down",
+    "CLUSTER_CHECK_SSH_ERROR": "Could not connect to node '{{ name }}' over SSH. Check the username, password, sudo permissions and connection.",
+    "CLUSTER_CHECK_AGENT_ERROR": "Could not connect to the agent on node '{{ name }}'. Check its configuration and connection.",
+    "POLICY_FIREWALL_RECOVERY_RESTORED": "Firewall policy installation failed. The previous policy has been restored.",
+    "POLICY_FIREWALL_RECOVERY_FAILED": "The new policy installation failed and the previous policy could not be restored. Check the log before continuing.",
+    "POLICY_FIREWALL_RECOVERY_UNAVAILABLE": "The new policy installation failed and there was no previous policy to restore.",
+    "POLICY_NODE_RESULT": "Node '{{ name }}': installation {{ installation }}; recovery {{ recovery }}",
+    "POLICY_INSTALLATION_PENDING": "pending, not started",
+    "POLICY_INSTALLATION_INSTALLED": "completed",
+    "POLICY_INSTALLATION_FAILED": "failed",
+    "POLICY_INSTALLATION_UNKNOWN": "unconfirmed",
+    "POLICY_NODE_RECOVERY_NOT_NEEDED": "not needed",
+    "POLICY_NODE_RECOVERY_RESTORED": "completed",
+    "POLICY_NODE_RECOVERY_FAILED": "failed",
+    "POLICY_NODE_RECOVERY_UNAVAILABLE": "no previous policy available",
+    "POLICY_NODE_RECOVERY_UNKNOWN": "unconfirmed",
     "INST_CLUSTER": "cluster '{{ clusterName }}'",
     "INST_CLUSTER_NODE": "cluster '{{ clusterName }}' - node '{{ firewallName }}'",
     "INST_DATA_ERROR": "Error reading data of {{ name }}: {{ error }}",
@@ -294,7 +364,7 @@
     "INST_SSH_TEXT": "Please, type the SSH user and password for this firewall.",
     "INST_ERROR_DHCP": "Error during DHCP configuration of {{ name }}",
     "INST_FW_ERROR_TEXT": "Error in installation of firewall {{ name }}: {{ error }}",
-    "INST_START": "Starting <strong>installation</strong> of {{ name }}`",
+    "INST_START": "Starting <strong>installation</strong> of {{ name }}",
     "INST_SUCCESS": "Success in <strong>installation</strong> of {{ name }}",
     "INST_WARNING": "Warning: User has cancelled the operation on {{ name }}",
     "NO_DATA": "There are no firewalls nor clusters in this FWCloud.",
@@ -496,7 +566,8 @@
       },
       "ROLES": {
         "0": "Administrator",
-        "1": "Manager"
+        "1": "Manager",
+        "2": "Read-only"
       },
       "SUCCESS": {
         "DELETE": "Customer deleted successfully",
@@ -707,6 +778,27 @@
       "CLONE": "Clone firewall",
       "COMPILE": "Compile",
       "SHOW": "Show policy script",
+      "SCRIPT_HISTORY": "Policy script history",
+      "POLICY_COMPARE_CURRENT": "Compare with installed policy",
+      "POLICY_COMPARE_NO_INSTALLED": "There is no installed policy script to compare.",
+      "POLICY_COMPARE_CLEANUP_ERROR": "Unable to remove the temporary policy script.",
+      "SCRIPT_HISTORY_LOADING": "Loading policy script history...",
+      "SCRIPT_HISTORY_ERROR": "Unable to load policy script history.",
+      "SCRIPT_HISTORY_CONNECTION_MISSING": "The Agent or SSH connection parameters are incomplete. Check the firewall installation settings.",
+      "SCRIPT_HISTORY_EMPTY": "No policy scripts found.",
+      "SCRIPT_HISTORY_RETRY": "Retry",
+      "SCRIPT_HISTORY_ACTIONS": "Actions",
+      "SCRIPT_HISTORY_VIEW": "View policy script",
+      "SCRIPT_CONTENT_LOADING": "Loading policy script...",
+      "SCRIPT_CONTENT_ERROR": "Unable to load the policy script.",
+      "SCRIPT_COMPARE": "Compare scripts",
+      "SCRIPT_COMPARE_SELECT": "Select",
+      "SCRIPT_COMPARE_HELP": "Select two scripts to compare. Selecting a third replaces the first selection.",
+      "SCRIPT_COMPARE_LOADING": "Comparing policy scripts...",
+      "SCRIPT_COMPARE_ERROR": "Unable to compare policy scripts.",
+      "SCRIPT_COMPARE_EQUAL": "The selected scripts are identical.",
+      "SCRIPT_COMPILATION_DATE": "Compilation date",
+      "SCRIPT_INSTALLATION_DATE": "Installation date",
       "DOWNLOAD": "Download policy script",
       "DELETE": "Delete firewall",
       "EDIT": "Edit firewall",
@@ -754,6 +846,8 @@
       "LOAD": "Load policy",
       "HEADER": "Policy script for ",
       "DOWNLOAD": "Download",
+      "COPY_ERROR": "Could not copy the policy script to the clipboard.",
+      "DOWNLOAD_ERROR": "Could not download the policy script.",
       "ERROR_HEADER": "Policy pending to compile",
       "ERROR_BODY": "The firewall '{{name}}' has to be compiled before you can display or download its policy load script."
     },
@@ -786,18 +880,26 @@
       "MOVE_AB_GR": "Move to group above",
       "MOVE_BE": "Move below",
       "MOVE_BE_GR": "Move to group below",
+      "NEW": "New rule",
       "NEW_AB": "Create new rule above",
+      "NEW_AB_GR": "New rule above (in group)",
       "NEW_BE": "Create new rule below",
+      "NEW_BE_GR": "New rule below (in group)",
       "NEW_HS_AB": "Create new script rule above",
+      "NEW_HS_AB_GR": "New script above (in group)",
       "NEW_HS_BE": "Create new script rule below",
+      "NEW_HS_BE_GR": "New script below (in group)",
       "OPTIONS": "Right click to show options",
+      "PASTE": "Paste rules",
       "PASTE_AB": "Paste above",
       "PASTE_BE": "Paste below"
     },
     "RULE_GR": {
       "COLOR": "Change group color",
       "DELETE": "Delete group",
-      "NAME": "Change group name"
+      "NAME": "Change group name",
+      "NEW_AB": "New rule above group",
+      "NEW_BE": "New rule below group"
     },
     "VPN_CONFIG": {
       "DELETE": "Delete configuration",
@@ -805,8 +907,9 @@
       "DELETE_PREFIX": "Delete prefix",
       "EDIT": "Edit configuration",
       "EDIT_PREFIX": "Edit prefix",
-      "FILE": "Configuration files",
+      "FILE": "Configuration file",
       "DOWNLOAD_FILE": "Download configuration file",
+      "SHOW_CLIENTS": "Show clients list",
       "INSTALL": "Install configuration",
       "NEW_PREFIX": "Add new prefix",
       "STATUS": "Get status",
@@ -845,7 +948,11 @@
         "ENABLE_M": "Enable selected routes",
         "ENABLE_S": "Enable route",
         "NEW_AB": "Create new route above",
+        "NEW_AB_GR": "New route above (in group)",
+        "NEW_AB_OUTSIDE_GR": "New route above group",
         "NEW_BE": "Create new route below",
+        "NEW_BE_GR": "New route below (in group)",
+        "NEW_BE_OUTSIDE_GR": "New route below group",
         "OPTIONS": "Right click to show options"
       },
       "ROUTING_RULE": {
@@ -855,7 +962,7 @@
         "COMP_TITLE": "Routing rule compilation"
       }
     },
-    "SYSTEMCTL": {
+  "SYSTEMCTL": {
       "SYSTEMCTL": "Systemctl",
       "ACTIONS": "Actions:",
       "PANEL": {
@@ -889,10 +996,491 @@
         "DHCP": "DHCP",
         "DHCP_FIXED_IP": "DHCP fixed IP",
         "KEEPALIVED": "Keepalived",
-        "HAPROXY": "HAProxy"
+        "HAPROXY": "HAProxy",
+        "CROWDSEC": "CrowdSec"
+      }
+  },
+  "CROWDSEC": {
+    "PANEL_TITLE": "CrowdSec status",
+    "INSTALLATION": {
+      "MODE_TITLE": "CrowdSec installation mode",
+      "LAPI": {
+        "LABEL": "LAPI",
+        "ACTION": "Install LAPI",
+        "ENROLLMENT_KEY": "CrowdSec Console enrollment key (optional)"
+      },
+      "CLUSTER_LAPI_MACHINES": {
+        "LABEL": "Cluster LAPI with Firewall Bouncer Machines",
+        "NOTICE": "{{master}} will be installed as the LAPI. Every other Cluster node will be installed as a Machine with Firewall Bouncer remediation.",
+        "CANCEL_CONFIRM": "Cancel this Cluster CrowdSec installation? The new LAPI master will be uninstalled."
+      },
+      "MACHINE": {
+        "LABEL": "Machine",
+        "NO_BOUNCER_LABEL": "Machine without Firewall Bouncer",
+        "BOUNCER_LABEL": "Machine with Firewall Bouncer",
+        "ACTION": "Install Machine",
+        "CENTRAL_LAPI_ADDRESS": "Central LAPI address",
+        "LAPI_URL": "Local API URL",
+        "NAME": "Machine name",
+        "BOUNCER_API_KEY": "Firewall Bouncer API key",
+        "CHECK_CONNECTIVITY": "Check TCP connection",
+        "FIREWALL_ONLY": "Machine mode is available only when installing CrowdSec on a firewall.",
+        "CLUSTER_LAPI_NOTICE": "When the selected central LAPI is a cluster, every LAPI node must be reachable. You can use any FWCloud-managed Local API address; a floating VIP is recommended when failover is configured.",
+        "CENTRAL_LAPI_NODES": "Central LAPI nodes"
       }
     },
-    "AI_ASSISTANT": {
+    "SECTIONS": {
+      "ENGINE": "Engine",
+      "COMMUNITY_BLOCKLIST": "CrowdSec Console",
+      "COLLECTIONS": "Collections",
+      "DECISIONS": "Active decisions",
+      "ALERTS": "Alerts",
+      "BOUNCERS": "Registered bouncers",
+      "BOUNCER": "Firewall Bouncer",
+      "SUMMARY": "Summary",
+      "WARNINGS": "Warnings",
+      "FIREWALL_INTEGRATION_WARNINGS": "Firewall integration warnings"
+    },
+    "FIELDS": {
+      "INSTALLED": "Installed",
+      "VERSION": "Version",
+      "SERVICE": "Service",
+      "LAPI": "Local API",
+      "CENTRAL_LAPI": "Central Local API",
+      "COMMUNITY_BLOCKLIST": "CrowdSec Console",
+      "CAPI_CONNECTIVITY": "Central API connectivity",
+      "STATUS": "Status",
+      "MESSAGE": "Message",
+      "ENROLLMENT_KEY": "Enrollment Key",
+      "ENROLLMENT_STATUS": "Console enrollment",
+      "BACKEND": "Backend",
+      "INTEGRATION": "Firewall integration",
+      "ACTIVE_DECISIONS": "Active decisions",
+      "INSTALLED_COLLECTIONS": "Installed collections",
+      "IPV4_BLACKLIST_ENTRIES": "IPSet crowdsec-blacklists entries",
+      "IPV6_BLACKLIST_ENTRIES": "IPSet crowdsec6-blacklists entries"
+    },
+    "STATES": {
+      "YES": "Yes",
+      "NO": "No",
+      "RUNNING": "Running",
+      "STOPPED": "Stopped",
+      "READY": "Ready",
+      "MISSING": "Missing",
+      "CONFIRMED": "Confirmed",
+      "NOT_CONFIRMED": "Not confirmed"
+    },
+    "CONSOLE_STATES": {
+      "NOT_CONFIGURED": "Not configured",
+      "PENDING_APPROVAL": "Pending approval",
+      "CONNECTED": "Connected",
+      "UNKNOWN": "Approval unknown",
+      "ERROR": "Error"
+    },
+    "CAPI_STATES": {
+      "READY": "Reachable",
+      "NOT_CONFIGURED": "Not configured",
+      "UNKNOWN": "Unknown",
+      "RATE_LIMITED": "Rate limited",
+      "ERROR": "Error"
+    },
+    "LAPI_STATES": {
+      "AVAILABLE": "Available",
+      "UNAVAILABLE": "Unavailable"
+    },
+    "CONSOLE_ENROLLMENT": {
+      "NOTICE": "The enrollment status cannot be verified automatically. Confirm only after the enrollment has been approved in CrowdSec Console.",
+      "ACTION": "Confirm enrollment manually",
+      "CONFIRM_HEADER": "Confirm CrowdSec Console enrollment",
+      "CONFIRM": "Confirm that this CrowdSec LAPI installation has been approved in the CrowdSec Console? This declaration is not verified by CrowdSec.",
+      "SUCCESS": "CrowdSec Console enrollment has been confirmed manually.",
+      "ERROR": "Unable to confirm CrowdSec Console enrollment.",
+      "CLEAR_ACTION": "Clear enrollment confirmation",
+      "CLEAR_CONFIRM_HEADER": "Clear CrowdSec Console enrollment confirmation",
+      "CLEAR_CONFIRM": "Clear the stored CrowdSec Console enrollment confirmation? This does not change CrowdSec Console credentials or connectivity.",
+      "CLEAR_SUCCESS": "CrowdSec Console enrollment confirmation has been cleared.",
+      "CLEAR_ERROR": "Unable to clear CrowdSec Console enrollment confirmation."
+    },
+    "CENTRAL_LAPI": {
+      "CONFIGURE": "Enable remote Local API access",
+      "CONFIGURE_CONFIRM_HEADER": "Enable remote Local API access",
+      "CONFIGURE_CONFIRM": "Enable remote access to this CrowdSec Local API on 0.0.0.0:8080?",
+      "CONFIGURED": "Remote access to the CrowdSec Local API is enabled.",
+      "DEACTIVATE": "Disable remote Local API access",
+      "DEACTIVATE_CONFIRM_HEADER": "Disable remote Local API access",
+      "DEACTIVATE_CONFIRM": "Disable remote access to this CrowdSec Local API and restore its listener to 127.0.0.1:8080?",
+      "DEACTIVATED": "Remote access to the CrowdSec Local API is disabled. It now listens only on 127.0.0.1:8080.",
+      "MACHINES_CONNECTED": "Remove all associated Machines before disabling the central Local API.",
+      "CONFIGURE_ERROR": "Unable to configure remote access to the CrowdSec Local API.",
+      "CHANGE": "Change central Local API",
+      "CHANGE_ACTION": "Change",
+      "CHANGE_TITLE": "Change CrowdSec central Local API",
+      "CHANGE_DESCRIPTION": "Select the FWCloud-managed LAPI firewall and Local API address for this Machine.",
+      "CHANGED": "CrowdSec Machine central Local API has been changed.",
+      "CHANGE_ERROR": "Unable to change the CrowdSec Machine central Local API."
+    },
+    "ROLE_TRANSITION": {
+      "CHANGE_INSTALLATION": "Change installation",
+      "TITLE": "Installation mode",
+      "CURRENT_MODE": "Current mode",
+      "TO_MACHINE": "Convert to Machine",
+      "TO_MACHINE_DESCRIPTION": "Connect this CrowdSec installation to a FWCloud-managed central Local API.",
+      "TO_MACHINE_CONFIRM_HEADER": "Convert CrowdSec to Machine",
+      "TO_MACHINE_CONFIRM": "Convert this installation to a Machine? Collections and acquisition sources are preserved, but existing decisions are not transferred to the central Local API.",
+      "TO_LAPI": "Convert to LAPI",
+      "TO_LAPI_DESCRIPTION": "Restore this CrowdSec installation to use its local API and the CrowdSec Central API.",
+      "TO_LAPI_CONFIRM_HEADER": "Convert CrowdSec to LAPI",
+      "TO_LAPI_CONFIRM": "Convert this Machine to LAPI? Collections and acquisition sources are preserved, but decisions from the central Local API are not transferred.",
+      "TO_LAPI_CLUSTER_MACHINES": "Convert Cluster Machines to LAPI",
+      "TO_LAPI_CLUSTER_MACHINES_CONFIRM_HEADER": "Convert Cluster Machines to LAPI",
+      "TO_LAPI_CLUSTER_MACHINES_CONFIRM": "Convert every CrowdSec Machine in this Cluster to LAPI? Nodes already configured as LAPI will remain unchanged.",
+      "REMEDIATION": "Configure local remediation",
+      "REMEDIATION_LABEL": "CrowdSec Firewall Bouncer",
+      "REMEDIATION_NODE": "Configure node remediation",
+      "REMEDIATION_NODE_CONFIRM_HEADER": "Configure node remediation",
+      "REMEDIATION_NODE_CONFIRM": "Apply the CrowdSec Firewall Bouncer change only to the selected Cluster node?",
+      "REMEDIATION_CONFIRM_HEADER": "Change CrowdSec local remediation",
+      "REMEDIATION_CONFIRM": "Apply the local Firewall Bouncer remediation change? Existing collections and acquisition sources are preserved.",
+      "CHANGE_LAPI_CONFIRM_HEADER": "Change CrowdSec central Local API",
+      "CHANGE_LAPI_CONFIRM": "Change the central Local API for this Machine? Collections and acquisition sources are preserved, but decisions are not transferred between Local APIs.",
+      "CHANGE_LAPI": "Change Local API",
+      "DEPENDENT_MACHINES": "Move or remove all associated Machines before converting this central Local API to Machine mode.",
+      "CLUSTER_UNSUPPORTED": "CrowdSec role transitions are currently available only for individual firewalls.",
+      "SUCCESS": "CrowdSec installation mode has been changed.",
+      "REMEDIATION_CHANGED": "CrowdSec Machine local remediation has been changed.",
+      "BOUNCER_CLEANUP_REQUIRED": "The central Local API Bouncer was preserved. Remove it manually from that Local API Bouncers panel if it is no longer needed.",
+      "CENTRAL_MACHINE_CLEANUP_REQUIRED": "Node {{node}} left a replicated CrowdSec Machine in the central Local API. Remove it manually from that Local API Machines panel if it is no longer needed.",
+      "CENTRAL_BOUNCER_CLEANUP_REQUIRED": "Node {{node}} left a replicated CrowdSec Firewall Bouncer in the central Local API. Remove it manually from that Local API Bouncers panel if it is no longer needed.",
+      "SOURCE_BOUNCER_CLEANUP_REQUIRED": "Node {{node}} still has a CrowdSec Firewall Bouncer in its previous central Local API. Remove it manually from that Local API Bouncers panel if it is no longer needed.",
+      "CLUSTER_ROLLBACK_COMPLETED": "CrowdSec cluster transition was rolled back and the affected nodes were restored.",
+      "CLUSTER_MANUAL_RECOVERY_REQUIRED": "One or more cluster nodes could not be restored automatically. Review the node errors and complete recovery manually.",
+      "CLUSTER_FINALIZATION_INCOMPLETE": "CrowdSec transition is active, but finalization was not confirmed on one or more nodes. Review the node status.",
+      "NODE_STATES": {
+        "WAITING": "Waiting",
+        "PROCESSING": "Processing",
+        "COMPLETED": "Completed",
+        "CONNECTIVITY_CONFIRMATION_REQUIRED": "Connectivity confirmation required",
+        "PENDING_CONNECTIVITY": "Connectivity pending",
+        "FAILED": "Failed",
+        "CANCELLED": "Cancelled",
+        "ROLLED_BACK": "Restored",
+        "ROLLBACK_FAILED": "Rollback failed",
+        "RECOVERY_REQUIRED": "Manual recovery required",
+        "FINALIZATION_FAILED": "Finalization pending"
+      },
+      "PROGRESS_TITLE": "CrowdSec transition progress",
+      "ERROR": "Unable to change the CrowdSec installation mode."
+    },
+    "MACHINE_REAUTHENTICATION": {
+      "ACTION": "Reauthenticate Machine",
+      "CONFIRM_HEADER": "Reauthenticate CrowdSec Machine",
+      "CONFIRM": "Register and validate this CrowdSec Machine again with its central Local API?",
+      "SUCCESS": "CrowdSec Machine was registered and validated again.",
+      "EXTERNAL_PENDING_VALIDATION": "CrowdSec Machine was re-registered successfully. Validate it manually in the external Local API before starting it.",
+      "ERROR": "Unable to reauthenticate CrowdSec Machine with its central Local API."
+    },
+    "MACHINE_CONNECTIVITY_PENDING": {
+      "NOTICE": "CrowdSec Machine registration is pending because its central Local API was unavailable during installation. Review and deploy the firewall policy, then retry the configuration when the Local API is reachable.",
+      "ACTION": "Retry Machine configuration",
+      "CONFIRM_HEADER": "Retry CrowdSec Machine configuration",
+      "CONFIRM": "Register and validate this CrowdSec Machine with its central Local API now?",
+      "SUCCESS": "CrowdSec Machine configuration has been completed.",
+      "ERROR": "Unable to complete CrowdSec Machine configuration with its central Local API.",
+      "CONNECTIVITY_ERROR": "The central Local API cannot be reached. Check its address, port and firewall policy, then retry the configuration."
+    },
+      "COLLECTIONS": {
+        "CLUSTER_STATES": {
+          "TITLE": "Cluster node collection state",
+          "SYNCHRONIZED": "Synchronized",
+          "DIVERGENT": "Divergent",
+          "ERROR": "Unavailable"
+        },
+      "INSTALLED": {
+        "DESCRIPTION": "Installed CrowdSec collections",
+        "EMPTY": "No CrowdSec collections are installed."
+      },
+      "UPDATE_DESCRIPTION": "Refreshes the CrowdSec Hub index and upgrades installed collections that have not been locally modified.",
+      "ACTIONS": {
+        "INSTALL": "Install",
+        "REMOVE": "Remove",
+        "UPDATE": "Update installed collections",
+        "INSTALL_BY_NAME": "Install collection",
+        "MANAGE_ACQUISITION": "Manage log paths"
+      },
+      "INSTALL_NAME": {
+        "LABEL": "Collection name",
+        "PLACEHOLDER": "Example: crowdsecurity/nginx"
+      },
+      "STATES": {
+        "AVAILABLE": "Available",
+        "INSTALLED": "Installed",
+        "TAINTED": "Tainted",
+        "DISABLED": "Disabled"
+      },
+      "TAINTED": "Tainted",
+      "ADVANCED_TITLE": "Advanced collection management",
+      "ACQUISITION": {
+        "TITLE": "Collection log paths",
+        "COLLECTION": "Collection",
+        "FILE_PATH": "Managed acquisition file",
+        "STATE": "Acquisition state",
+        "PARSER_TYPE": "Parser type",
+        "CANDIDATE_PARSER_TYPES": "Candidate parser types",
+        "SELECT_PARSER_TYPE": "Select a parser type",
+        "CONFIRM_PARSER_TYPE": "Confirm parser type",
+        "LOG_PATHS": "Log paths",
+        "LOG_PATH": "Log path",
+        "ADD_LOG_PATH": "Add log path",
+        "REMOVE_LOG_PATH": "Remove log path",
+        "SAVE_LOG_PATHS": "Save log paths",
+        "MESSAGE": "Details",
+        "AUTOMATIC_CONFIGURATION_UNAVAILABLE": "FWCloud cannot configure log paths automatically because CrowdSec does not define a compatible file-based acquisition for this collection.",
+        "MANUAL_REVIEW_REQUIRED": "Several compatible parser types were detected. Select the parser that matches the collection logs before configuring their paths.",
+        "STATES": {
+          "READY": "Ready",
+          "AUTOMATIC_CONFIGURATION_UNAVAILABLE": "Automatic configuration unavailable",
+          "MANUAL_REVIEW_REQUIRED": "Manual review required"
+        }
+      },
+      "FILTER_RESULT": "Showing {{filtered}} of {{total}} collections.",
+      "COLUMNS": {
+        "NAME": "Name",
+        "VERSION": "Version",
+        "STATE": "State",
+        "ACTIONS": "Actions"
+      },
+      "EMPTY": "No CrowdSec collections are available.",
+      "EMPTY_FILTER": "No CrowdSec collections match the current name."
+    },
+    "DECISIONS": {
+      "LIMIT_LABEL": "Decisions to load",
+      "FILTERS": {
+        "SCOPE": "Scope",
+        "VALUE": "Value",
+        "TYPE": "Decision type",
+        "ORIGIN": "Origin",
+        "SCENARIO": "Scenario"
+      },
+      "ORIGINS": {
+        "LOCAL": "Local",
+        "CAPI": "CrowdSec Community Blocklist",
+        "LISTS": "Subscribed blocklists",
+        "ALL": "All"
+      },
+      "COLUMNS": {
+        "VALUE": "Value",
+        "SCOPE": "Scope",
+        "TYPE": "Type",
+        "ORIGIN": "Origin",
+        "SCENARIO": "Scenario",
+        "EXPIRATION": "Expiration",
+        "ACTIONS": "Actions"
+      },
+      "FILTER_RESULT": "Showing {{filtered}} of {{total}} decisions.",
+      "EMPTY": "No CrowdSec decisions match the current filters.",
+      "REMOTE_MANAGED_MESSAGE": "Community Blocklist and subscribed-list decisions are synchronized by CrowdSec and cannot be permanently unbanned from FWCloud.",
+      "DELETE_CONFIRM_HEADER": "Remove CrowdSec decision",
+      "DELETE_CONFIRM": "Remove the active ban for {{value}}?",
+      "FLUSH_CONFIRM_HEADER": "Flush CrowdSec decisions",
+      "FLUSH_CONFIRM": "This removes all active CrowdSec decisions, including local and Community Blocklist decisions. They may be created again by CrowdSec."
+    },
+    "ALERTS": {
+      "LIMIT_LABEL": "Alerts to load",
+      "FILTERS": {
+        "SINCE": "Since (example: 24h)",
+        "UNTIL": "Until (example: 1h)",
+        "SCENARIO": "Scenario",
+        "TYPE": "Decision type",
+        "SCOPE": "Scope",
+        "VALUE": "Value"
+      },
+      "COLUMNS": {
+        "ID": "ID",
+        "CREATED_AT": "Created at",
+        "SOURCE_IP": "Source IP",
+        "SCENARIO": "Scenario",
+        "TYPE": "Type"
+      },
+      "EMPTY": "No CrowdSec alerts match the current filters."
+    },
+    "BOUNCERS": {
+      "NAME_LABEL": "Bouncer name",
+      "NAME_PLACEHOLDER": "Example: remote-firewall-01",
+      "COLUMNS": {
+        "NAME": "Name",
+        "TYPE": "Type",
+        "IP_ADDRESS": "IP address",
+        "OPERATING_SYSTEM": "Operating system",
+        "STATUS": "Status",
+        "LAST_PULL": "Last synchronization",
+        "ACTIONS": "Actions"
+      },
+      "STATES": {
+        "ACTIVE": "Active",
+        "REVOKED": "Revoked"
+      },
+      "EMPTY": "No CrowdSec bouncers are registered.",
+      "REMOVE_CONFIRM_HEADER": "Remove CrowdSec bouncer",
+      "REMOVE_CONFIRM": "Remove the bouncer {{name}}? It will no longer be able to retrieve CrowdSec decisions.",
+      "KEY_DIALOG": {
+        "TITLE": "CrowdSec bouncer API key",
+        "MESSAGE": "Save the API key for {{name}} before closing this dialog.",
+        "WARNING": "For security, this key is shown only once and cannot be recovered later.",
+        "LABEL": "API key",
+        "SHOW": "Show",
+        "HIDE": "Hide",
+        "COPY": "Copy"
+      }
+    },
+    "MACHINES": {
+      "TITLE": "Central Local API machines",
+      "UNSUPPORTED_CLUSTER": "CrowdSec Machines are managed from a central Local API on a LAPI firewall.",
+      "MACHINE_UNSUPPORTED": "A CrowdSec Machine cannot manage Machines from its remote Local API.",
+      "CENTRAL_LAPI_REQUIRED": "Configure this LAPI firewall as a central Local API before managing Machines.",
+      "COLUMNS": {
+        "NAME": "Name",
+        "STATE": "State",
+        "IP_ADDRESS": "IP address",
+        "OPERATING_SYSTEM": "Operating system",
+        "LAST_HEARTBEAT": "Last heartbeat",
+        "ACTIONS": "Actions"
+      },
+      "STATES": {
+        "PENDING": "Pending validation",
+        "VALIDATED": "Validated",
+        "UNKNOWN": "Unknown"
+      },
+      "ACTIONS": {
+        "VALIDATE": "Validate"
+      },
+      "EMPTY": "No CrowdSec Machines are registered.",
+      "VALIDATE_CONFIRM_HEADER": "Validate CrowdSec Machine",
+      "VALIDATE_CONFIRM": "Validate the Machine {{name}}?",
+      "REMOVE_CONFIRM_HEADER": "Remove CrowdSec Machine",
+      "REMOVE_CONFIRM": "Remove the Machine {{name}}? It will no longer be able to send alerts to this Local API."
+    },
+    "BLOCKING_STATISTICS": {
+      "CONFIGURATION": {
+        "TITLE": "Sampling configuration",
+        "DESCRIPTION": "Configure how the Firewall Bouncer collects blocking counters.",
+        "ENABLED": "Enable sampling",
+        "INTERVAL": "Sampling interval (seconds)",
+        "REQUEST_MAX_SAMPLES": "Maximum samples per API request",
+        "CACHE_SIZE": "Maximum cache size (bytes)",
+        "SAVE": "Save configuration",
+        "SAVED": "The blocking statistics sampling configuration was saved.",
+        "PARTIAL": "The configuration was saved, but could not be applied to every cluster node.",
+        "CLUSTER_NOTICE": "This configuration is applied to every cluster node.",
+        "NODE_RESULTS": "Cluster node results",
+        "NODE_COMPLETED": "Applied",
+        "NODE_FAILED": "Failed"
+      },
+      "STATISTICS": {
+        "TITLE": "Statistics",
+        "DESCRIPTION": "Blocked packets recorded by the Firewall Bouncer.",
+        "BLOCKED_PACKETS": "Blocked packets",
+        "COLLECTED_AT": "Collected at",
+        "POLICY_GENERATION": "Policy generation",
+        "POLICY_GENERATION_RESET": "The vertical dashed lines mark a policy load that reset the blocking counters.",
+        "INTEGRATION_UNAVAILABLE": "Firewall Bouncer integration is unavailable, so blocking statistics cannot be collected.",
+        "COUNTER_FORMAT": "Counter format: packets / bytes",
+        "IPV4_INPUT": "IPv4 INPUT",
+        "IPV4_FORWARD": "IPv4 FORWARD",
+        "IPV6_INPUT": "IPv6 INPUT",
+        "IPV6_FORWARD": "IPv6 FORWARD",
+        "EMPTY": "No blocking statistics are available."
+      },
+      "ADDRESSES": {
+        "TITLE": "Blocked source addresses",
+        "DESCRIPTION": "Compare the blocked packets recorded for selected source addresses.",
+        "SELECT": "Select source addresses",
+        "SELECTED": "{{count}} source addresses selected",
+        "ADDRESS": "Address",
+        "FAMILY": "Family",
+        "PACKETS": "Blocked packets",
+        "BYTES": "Blocked bytes",
+        "FIRST_COLLECTED_AT": "First collected at",
+        "LAST_COLLECTED_AT": "Last collected at",
+        "EMPTY": "Select one or more source addresses to display their history."
+      }
+    },
+    "ERRORS": {
+      "INVALID_CONTEXT": "The selected firewall context is invalid.",
+      "PLUGIN_NOT_ENABLED": "Install CrowdSec from Configuration > Plugins before using this panel.",
+      "LOAD_STATUS": "Unable to load CrowdSec status",
+      "LOAD_CONSOLE_STATUS": "Unable to load CrowdSec Console status.",
+      "ENROLLMENT_KEY_REQUIRED": "Enter the CrowdSec Enrollment Key.",
+      "ENROLL": "Unable to enroll CrowdSec in CrowdSec Console.",
+      "LOAD_COLLECTIONS": "Unable to load CrowdSec collections.",
+      "LOAD_COLLECTION_ACQUISITION": "Unable to load the CrowdSec collection log paths.",
+      "SELECT_COLLECTION_ACQUISITION_PARSER": "Unable to select the CrowdSec collection parser type.",
+      "INVALID_COLLECTION_ACQUISITION_PATH": "Each log path must be an absolute path shorter than 1025 characters.",
+      "DUPLICATE_COLLECTION_ACQUISITION_PATH": "A log path can only be included once.",
+      "UPDATE_COLLECTION_ACQUISITION": "Unable to update the CrowdSec collection log paths.",
+      "COLLECTION_ACQUISITION_PATH_CONFLICT": "The log path {{path}} is already configured in {{filePath}}.",
+      "COLLECTION_NAME_REQUIRED": "Enter the name of the CrowdSec collection.",
+      "COLLECTION_MUTATION": "Unable to update the CrowdSec collection.",
+      "COLLECTIONS_UPDATE": "Unable to update CrowdSec collections.",
+      "LOAD_DECISIONS": "Unable to load CrowdSec decisions.",
+      "LOAD_ALERTS": "Unable to load CrowdSec alerts.",
+      "LOAD_BOUNCERS": "Unable to load CrowdSec bouncers.",
+      "BOUNCER_NAME_REQUIRED": "Enter the CrowdSec bouncer name.",
+      "REGISTER_BOUNCER": "Unable to register the CrowdSec bouncer.",
+      "REMOVE_BOUNCER": "Unable to remove the CrowdSec bouncer.",
+      "LOAD_MACHINES": "Unable to load CrowdSec Machines.",
+      "MACHINE_MUTATION": "Unable to update the CrowdSec Machine.",
+      "MACHINE_REPLICATION_INCOMPLETE": "The CrowdSec Machine was not replicated to every central Local API node. Check the central nodes and retry the operation.",
+      "MACHINE_WITHOUT_REMEDIATION": "This CrowdSec Machine has no local Firewall Bouncer remediation. Decisions, alerts and bouncers are managed by its central Local API.",
+      "DECRYPT_BOUNCER_KEY": "Unable to decrypt the CrowdSec bouncer API key.",
+      "DELETE_DECISION": "Unable to remove the CrowdSec decision.",
+      "FLUSH_DECISIONS": "Unable to flush CrowdSec decisions.",
+      "LOAD_BLOCKING_STATISTICS_CONFIGURATION": "Unable to load the blocking statistics sampling configuration.",
+      "SAVE_BLOCKING_STATISTICS_CONFIGURATION": "Unable to save the blocking statistics sampling configuration.",
+      "INVALID_BLOCKING_STATISTICS_CONFIGURATION": "Sampling interval and cache size must be positive integers.",
+      "LOAD_BLOCKING_STATISTICS": "Unable to load blocking statistics history.",
+      "LOAD_BLOCKING_STATISTICS_ADDRESSES": "Unable to load blocked source address statistics."
+    },
+    "ACTIONS": {
+      "INSTALL": "Install CrowdSec",
+      "UNINSTALL": "Uninstall CrowdSec",
+      "ENROLL": "Enroll",
+      "FILTER": "Filter",
+      "CLEAR": "Clear",
+      "UNBAN": "Unban",
+      "REMOTE_MANAGED": "Managed by CrowdSec",
+      "FLUSH": "Flush decisions",
+      "REGISTER": "Register",
+      "REMOVE": "Remove"
+    },
+    "MESSAGES": {
+      "INSTALLING": "Installing CrowdSec and the Firewall Bouncer...",
+      "INSTALL_SUCCESS": "CrowdSec and the Firewall Bouncer were installed successfully.",
+      "INSTALL_ERROR": "Unable to install CrowdSec.",
+      "INSTALL_CONFIRM_HEADER": "Install CrowdSec",
+      "INSTALL_CONFIRM": "CrowdSec and the Firewall Bouncer will be installed and configured.",
+      "UNINSTALL_CONFIRM_HEADER": "Uninstall CrowdSec",
+      "UNINSTALL_CONFIRM": "CrowdSec, the Firewall Bouncer and their local configuration will be removed. Firewall blacklist sets will be preserved.",
+      "UNINSTALLING": "Uninstalling CrowdSec and the Firewall Bouncer...",
+      "BOUNCER_KEY_COPIED": "The CrowdSec bouncer API key has been copied to the clipboard.",
+      "MACHINE_VALIDATED": "CrowdSec Machine {{name}} was validated.",
+      "MACHINE_REMOVED": "CrowdSec Machine {{name}} was removed.",
+      "UNINSTALL_SUCCESS": "CrowdSec and the Firewall Bouncer were uninstalled successfully.",
+      "UNINSTALL_ERROR": "Unable to uninstall CrowdSec.",
+      "ENROLL_SUCCESS": "CrowdSec enrollment request was sent. Approve it in CrowdSec Console.",
+      "COLLECTION_INSTALLED": "Collection {{collection}} was installed.",
+      "COLLECTION_REMOVED": "Collection {{collection}} was removed.",
+      "COLLECTION_WARNING": "Warning",
+      "COLLECTION_STILL_REQUIRED": "Collection {{collection}} is still installed because another enabled collection requires it.",
+      "COLLECTIONS_UPDATED": "CrowdSec installed collections were updated.",
+      "DECISION_WARNING": "Warning",
+      "DECISION_UNBANNED": "The active ban for {{value}} was removed.",
+      "DECISION_NOT_FOUND": "The CrowdSec decision for {{value}} no longer exists.",
+      "DECISIONS_FLUSHED": "{{count}} CrowdSec decisions were removed.",
+      "BOUNCER_REMOVED": "CrowdSec bouncer {{name}} was removed.",
+      "FIREWALL_INTEGRATION_WARNING": "FWCloud manages the firewall policy. Deploy its configuration so the CrowdSec blacklist sets can be used."
+    }
+  },
+  "AI_ASSISTANT": {
       "AI_TITLE": "AI Assistant",
       "AI_HEADER": {
         "AI_ASSISTANT": "FWCloud AI Assistant"
@@ -1037,6 +1625,9 @@
       "pdr_warning": "Warning level",
       "pdr_critical": "Critical level"
     },
+    "OPTION_DESCRIPTIONS": {
+      "crowdsec": "Generates CrowdSec blacklist blocking rules in the INPUT and FORWARD chains. This option is independent from CrowdSec installation."
+    },
     "MSG_AUTODISCOVER": {
       "HEADER": "No data",
       "TEXT": "There are no interfaces nor IP addresses, you can add them automatically clicking the following button",
@@ -1115,6 +1706,7 @@
     }
   },
   "GLOBALS": {
+    "READ_ONLY_ACCESS": "Read-only access",
     "HOUR_MINUTES": {
       "0": "Hour(s)",
       "1": "Minutes"
@@ -1969,6 +2561,14 @@
     "FCA": "PKI",
     "FDO": "Objects",
     "FDS": "Services",
+    "S05": "CrowdSec",
+    "S06": "Status",
+    "S12": "Blocking statistics",
+    "S07": "Collections",
+    "S08": "Decisions",
+    "S09": "Alerts",
+    "S10": "Bouncers",
+    "S11": "Machines",
     "COF": "Countries",
     "AF": "Africa",
     "AN": "Antarctica",
@@ -2010,7 +2610,9 @@
     }
   },
   "POLICY_GRID": {
+    "GR_ACTIONS": "Actions for {{name}}",
     "GR_DELETE": "Remove the group '{{ name }}'? (rules will keep the same order in the policy)",
+    "GR_END_ACTIONS": "Actions below group",
     "MSG_POL_LOAD_ERROR": "Error on policy load. FWCloud doesn't match",
     "MSG_POL_LOAD_FW": "Loading a policy from another firewall",
     "POL_PANEL": "Policy panel",
@@ -2369,7 +2971,7 @@
       "HAPROXY_DEFAULT": "Default configuration rule"
     },
     "DELETE_GROUP": {
-      "TITLE": "Are you sure to delete the selected dhcp group?",
+      "TITLE": "Are you sure to delete the selected HAProxy group?",
       "SUCCESS": "The HAProxy group was deleted successfully",
       "ERROR": "An error occurred deleting the HAProxy group"
     },
@@ -2448,6 +3050,19 @@
     "TREE_CA": "PKI (Public Key Infrastructure)",
     "TREE_FW": "Firewalls / clusters",
     "VPN_PANEL": "VPN panel",
+    "CLIENTS_LIST": {
+      "TITLE": "Clients list for {{ protocol }} server '{{ name }}'",
+      "COLUMNS": {
+        "ENABLED": "Enabled",
+        "CREATED": "Created",
+        "MODIFIED": "Modified",
+        "LAST_ACCESS": "Last Access"
+      },
+      "EMPTY": "This server has no clients.",
+      "LOAD_ERROR": "Could not load the clients list.",
+      "DOWNLOAD": "Download clients list",
+      "DOWNLOAD_ERROR": "Could not download the clients list."
+    },
     "CONFIG": {
       "ADD_OPTION": "New option",
       "PSK": {
@@ -2506,6 +3121,7 @@
       "IPSEC_CLIENT": "[Client]",
       "IPSEC_CLIENT_HEADER": "Client: ",
       "SER": {
+        "NETWORK": "Network",
         "OPENVPN": "OpenVPN server",
         "WIREGUARD": "WireGuard server",
         "IPSEC": "IPSec server"
@@ -2650,7 +3266,11 @@
         },
         "BLOCK_VPN": {
           "SUMMARY": "Error blocking VPN connection",
-          "TEXT": "An error occurred blocking the VPN connection"
+          "TEXT": "An error occurred blocking the VPN connection",
+          "NODE_APPLIED": "Change applied on this node. Waiting for the remaining nodes.",
+          "NOT_SAVED": "Not all nodes confirmed the change. The saved VPN state was not updated.",
+          "UNCONFIRMED": "The result could not be confirmed. Verify the firewall state before retrying.",
+          "AGENT_UPDATE_REQUIRED": "The agent does not support verified VPN reload. Update it before retrying."
         },
         "ADD_ALLOWED_IPS": {
           "EXISTS": "IP address already exists in the list.",
@@ -3345,6 +3965,8 @@
     "SECRET_KEY": "Secret key",
     "AUTH_TYPE": "Auth Type - Time Based - OTP",
     "AUTH_CODE": "Enter Auth Code",
+    "LOGIN_VERIFY": "Verify code",
+    "LOGIN_RETRY": "The code is incorrect or the login attempt expired. Sign in again.",
     "ERROR": "2FA Error",
     "AUTH_CODE_INVALID": "Invalid authentication code",
     "AUTH_CODE_ERROR": "Error entering the authentication code",
@@ -3361,6 +3983,13 @@
     "BUTTON": "Run archiver",
     "DATA_BASE": "Maximum time to keep in data base",
     "DISK": "Maximum time to keep in archive files"
+  },
+  "POLICY_SCRIPT_RETENTION": {
+    "HEADER": "Policy script retention",
+    "PERIOD": "Retention period",
+    "INVALID": "Enter a whole number between 1 and 2147483647.",
+    "RETRY": "Retry loading",
+    "SAVED": "Policy script retention saved successfully"
   },
   "AUDITLOG_HISTORIC": {
     "HEADER": "Audit log history archiver",

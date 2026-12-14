@@ -34,8 +34,42 @@
       }
     },
     "AUDITLOGS_PANEL": {
+      "EVENT_TYPE": "Event category",
+      "ALL_EVENTS": "All events",
+      "ALL_OUTCOMES": "All outcomes",
+      "RESOURCES": "Affected resources",
+      "POLICY_ID": "Policy ID",
+      "HISTORY_NOTICE": "Only captured events are shown. Older entries may lack an event category or resource reference.",
+      "CONTEXT": {
+        "FWCLOUD": "Audit logs for FWCloud '{{ name }}' with ID {{ id }}",
+        "FIREWALL": "Audit logs for firewall '{{ name }}' with ID {{ id }}",
+        "FIREWALL_IN_FWCLOUD": "Audit logs for firewall '{{ name }}' with ID {{ id }} in FWCloud {{ fwcloudLabel }}",
+        "CLUSTER": "Audit logs for cluster '{{ name }}' with ID {{ id }}",
+        "CLUSTER_IN_FWCLOUD": "Audit logs for cluster '{{ name }}' with ID {{ id }} in FWCloud {{ fwcloudLabel }}",
+        "RESOURCE": "Audit logs for {{ type }} '{{ name }}' with ID {{ id }}"
+      },
+      "OUTCOME": "Outcome",
+      "UNAUTHENTICATED": "Unauthenticated",
+      "EVENT_TYPES": {
+        "COMPILATION": "Compilation", "INSTALLATION": "Installation", "CREATION": "Creation",
+        "MODIFICATION": "Modification", "DELETION": "Deletion", "LOGIN": "Login", "LOGOUT": "Logout",
+        "OTHER": "Other", "UNCLASSIFIED": "Unclassified"
+      },
+      "OUTCOMES": { "SUCCESS": "Success", "FAILURE": "Failure" },
       "TITLE": "Audit logs",
       "FILTERS": {
+        "DATE_MODE": "Date filter",
+        "CATEGORY_HELP": "Select one or more categories",
+        "ALL_CATEGORIES": "All",
+        "DATE_RANGE": "Custom date and time range",
+        "CALENDAR_DAY": "Calendar day",
+        "TIMEZONE": "Dates and times use your local timezone: {{ timezone }}.",
+        "TIMEZONE_UTC": "Dates and times use UTC.",
+        "SHOW_IN_UTC": "Show in UTC",
+        "RESOURCE_TYPE": "Resource type",
+        "RESOURCE_TYPE_PH": "e.g. ipobj, policy, rule",
+        "RESOURCE_ID": "Stable resource ID",
+        "RESOURCE_NAME": "Resource name at the time of the event",
         "TS_FROM": "Start time from",
         "TS_TO": "Start time to",
         "USER_NAME": "User name",
@@ -50,13 +84,28 @@
         "FIREWALL_NAME_PH": "Search by firewall name or ID",
         "CLUSTER_NAME": "Cluster",
         "CLUSTER_NAME_PH": "Search by cluster name or ID",
+        "HIDE_CONFIRMATION_TOKEN_REQUESTS": "Hide confirmation token requests",
         "RESET": "Clear filters",
         "REFRESH": "Reload data"
       },
       "ACTIONS": {
-        "DOWNLOAD": "Download",
+        "DOWNLOAD": "Download all as JSON",
         "INFO": "+Info",
-        "COPY": "Copy"
+        "COPY": "Copy",
+        "RESOURCE_HISTORY": "Show this resource's recorded history"
+      },
+      "EXPORT": {
+        "SELECT_FORMAT": "Choose an audit log export format",
+        "STANDARD": "Standard JSON",
+        "STANDARD_DESCRIPTION": "Includes the audit log summary fields for all matching events.",
+        "DETAILED": "Detailed JSON (include + Info)",
+        "DETAILED_DESCRIPTION": "Adds the available information shown in + Info for each matching event.",
+        "PROGRESS": "Retrieving audit logs: {{ count }}",
+        "PROGRESS_TOTAL": "Retrieving audit logs: {{ count }} / {{ total }}",
+        "DETAIL_PROGRESS": "Retrieving details for {{ count }} of {{ total }} events",
+        "DETAIL_PROGRESS_WITHOUT_TOTAL": "Details retrieved for {{ count }} events",
+        "CANCEL": "Cancel export",
+        "CANCELLED": "Export cancelled. No file was downloaded."
       },
       "TABLE": {
         "COLUMNS": {
@@ -76,6 +125,9 @@
           "ACTIONS": "Actions"
         },
         "ITEMS_PER_PAGE": "Items per page:",
+        "OLDEST_FIRST": "Oldest first",
+        "NEWEST_FIRST": "Newest first",
+        "LOADING": "Loading audit log entries…",
         "EMPTY": "No audit log entries match the current filters.",
         "PAGE_REPORT": "{first} - {last} / {totalRecords}"
       },
@@ -99,6 +151,12 @@
         }
       },
       "ERRORS": {
+        "EXPORT": "Unable to complete the audit log export. No file was downloaded. Please try again.",
+        "EXPORT_TIMEOUT": "An audit log export request timed out. No file was downloaded. Please try again.",
+        "EXPORT_DETAILS": "Unable to retrieve all event details for the audit log export. No file was downloaded. Please try again.",
+        "EXPORT_DETAILS_TIMEOUT": "A request for audit log details timed out. No file was downloaded. Please try again.",
+        "EXPORT_INCONSISTENT": "The audit log results changed or pagination was inconsistent. No file was downloaded. Please retry the export.",
+        "INVALID_FILTERS": "Check the dates and filter values. The start must precede the end, IDs must be valid, and a resource ID requires a resource type.",
         "LOAD": "Unable to load audit logs.",
         "LOAD_WITH_DETAIL": "Unable to load audit logs: {{ error }}",
         "DETAIL": "Unable to load audit log detail.",
@@ -441,6 +499,7 @@
         "DATA": "DATA"
       },
       "ERRORS": {
+        "INVALID_DATES": "Enter valid dates in the selected timezone and make sure From is on or before To.",
         "GETTING_INFO": {
           "HEADER": "Unexpected error",
           "TEXT": "An error occurred while trying to read VPN configuration data."
@@ -455,7 +514,11 @@
         "RANGE_CUSTOM": "Custom range",
         "FROM": "From",
         "TO": "To",
-        "CLEAR": "Clear"
+        "CLEAR": "Clear",
+        "REFRESH": "Reload data",
+        "SHOW_IN_UTC": "Show in UTC",
+        "TIMEZONE": "Dates and times use your local timezone: {{ timezone }}.",
+        "TIMEZONE_UTC": "Dates and times use UTC."
       }
     }
   }

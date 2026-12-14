@@ -34,8 +34,42 @@
       }
     },
     "AUDITLOGS_PANEL": {
+      "EVENT_TYPE": "Categoría del evento",
+      "ALL_EVENTS": "Todos los eventos",
+      "ALL_OUTCOMES": "Todos los resultados",
+      "RESOURCES": "Recursos afectados",
+      "POLICY_ID": "ID de política",
+      "HISTORY_NOTICE": "Solo se muestran los eventos registrados. Las entradas antiguas pueden carecer de categoría o referencia al recurso.",
+      "CONTEXT": {
+        "FWCLOUD": "Registros de auditoría de FWCloud '{{ name }}' con ID {{ id }}",
+        "FIREWALL": "Registros de auditoría del firewall '{{ name }}' con ID {{ id }}",
+        "FIREWALL_IN_FWCLOUD": "Registros de auditoría del firewall '{{ name }}' con ID {{ id }} en FWCloud {{ fwcloudLabel }}",
+        "CLUSTER": "Registros de auditoría del clúster '{{ name }}' con ID {{ id }}",
+        "CLUSTER_IN_FWCLOUD": "Registros de auditoría del clúster '{{ name }}' con ID {{ id }} en FWCloud {{ fwcloudLabel }}",
+        "RESOURCE": "Registros de auditoría de {{ type }} '{{ name }}' con ID {{ id }}"
+      },
+      "OUTCOME": "Resultado",
+      "UNAUTHENTICATED": "Sin autenticar",
+      "EVENT_TYPES": {
+        "COMPILATION": "Compilación", "INSTALLATION": "Instalación", "CREATION": "Creación",
+        "MODIFICATION": "Modificación", "DELETION": "Eliminación", "LOGIN": "Inicio de sesión", "LOGOUT": "Cierre de sesión",
+        "OTHER": "Otros", "UNCLASSIFIED": "Sin clasificar"
+      },
+      "OUTCOMES": { "SUCCESS": "Correcto", "FAILURE": "Fallido" },
       "TITLE": "Registros de auditoría",
       "FILTERS": {
+        "DATE_MODE": "Filtro de fecha",
+        "CATEGORY_HELP": "Selecciona una o varias categorías",
+        "ALL_CATEGORIES": "Todas",
+        "DATE_RANGE": "Intervalo de fecha y hora",
+        "CALENDAR_DAY": "Día completo",
+        "TIMEZONE": "Las fechas y horas usan tu zona horaria local: {{ timezone }}.",
+        "TIMEZONE_UTC": "Las fechas y horas usan UTC.",
+        "SHOW_IN_UTC": "Mostrar en UTC",
+        "RESOURCE_TYPE": "Tipo de recurso",
+        "RESOURCE_TYPE_PH": "p. ej. ipobj, policy, rule",
+        "RESOURCE_ID": "ID estable del recurso",
+        "RESOURCE_NAME": "Nombre del recurso en el momento del evento",
         "TS_FROM": "Inicio desde",
         "TS_TO": "Inicio hasta",
         "USER_NAME": "Nombre de usuario",
@@ -50,13 +84,28 @@
         "FIREWALL_NAME_PH": "Buscar por nombre o ID de firewall",
         "CLUSTER_NAME": "Clúster",
         "CLUSTER_NAME_PH": "Buscar por nombre o ID de clúster",
+        "HIDE_CONFIRMATION_TOKEN_REQUESTS": "Ocultar solicitudes que requieren un token de confirmación",
         "RESET": "Limpiar filtros",
         "REFRESH": "Recargar datos"
       },
       "ACTIONS": {
-        "DOWNLOAD": "Descargar",
+        "DOWNLOAD": "Descargar todos en JSON",
         "INFO": "+Info",
-        "COPY": "Copiar"
+        "COPY": "Copiar",
+        "RESOURCE_HISTORY": "Mostrar el historial registrado de este recurso"
+      },
+      "EXPORT": {
+        "SELECT_FORMAT": "Elige un formato para exportar los registros de auditoría",
+        "STANDARD": "JSON estándar",
+        "STANDARD_DESCRIPTION": "Incluye los campos del resumen de todos los eventos que coinciden con los filtros.",
+        "DETAILED": "JSON detallado (incluye + Info)",
+        "DETAILED_DESCRIPTION": "Añade la información disponible en + Info de cada evento que coincide con los filtros.",
+        "PROGRESS": "Obteniendo registros de auditoría: {{ count }}",
+        "PROGRESS_TOTAL": "Obteniendo registros de auditoría: {{ count }} / {{ total }}",
+        "DETAIL_PROGRESS": "Obteniendo detalles de {{ count }} de {{ total }} eventos",
+        "DETAIL_PROGRESS_WITHOUT_TOTAL": "Detalles obtenidos para {{ count }} eventos",
+        "CANCEL": "Cancelar exportación",
+        "CANCELLED": "Exportación cancelada. No se ha descargado ningún archivo."
       },
       "TABLE": {
         "COLUMNS": {
@@ -76,6 +125,9 @@
           "ACTIONS": "Acciones"
         },
         "ITEMS_PER_PAGE": "Elementos por página:",
+        "OLDEST_FIRST": "Más antiguos primero",
+        "NEWEST_FIRST": "Más recientes primero",
+        "LOADING": "Cargando registros de auditoría…",
         "EMPTY": "No hay registros de auditoría que coincidan con los filtros actuales.",
         "PAGE_REPORT": "{first} - {last} / {totalRecords}"
       },
@@ -99,6 +151,12 @@
         }
       },
       "ERRORS": {
+        "EXPORT": "No se ha podido completar la exportación de auditoría. No se ha descargado ningún archivo. Inténtalo de nuevo.",
+        "EXPORT_TIMEOUT": "Una petición de exportación de auditoría ha superado el tiempo de espera. No se ha descargado ningún archivo. Inténtalo de nuevo.",
+        "EXPORT_DETAILS": "No se han podido obtener todos los detalles de los eventos para la exportación de auditoría. No se ha descargado ningún archivo. Inténtalo de nuevo.",
+        "EXPORT_DETAILS_TIMEOUT": "Una petición de detalles de auditoría ha superado el tiempo de espera. No se ha descargado ningún archivo. Inténtalo de nuevo.",
+        "EXPORT_INCONSISTENT": "Los resultados de auditoría han cambiado o la paginación es incoherente. No se ha descargado ningún archivo. Repite la exportación.",
+        "INVALID_FILTERS": "Revisa las fechas y los filtros. El inicio debe ser anterior al fin, los ID deben ser válidos y un ID de recurso requiere un tipo de recurso.",
         "LOAD": "No se han podido obtener los registros de auditoría.",
         "LOAD_WITH_DETAIL": "No se han podido obtener los registros de auditoría: {{ error }}",
         "DETAIL": "No se ha podido obtener el detalle del registro de auditoría.",
@@ -441,6 +499,7 @@
         "DATA": "DATOS"
       },
       "ERRORS": {
+        "INVALID_DATES": "Introduce fechas válidas para la zona horaria seleccionada y comprueba que Desde sea anterior o igual a Hasta.",
         "GETTING_INFO": {
           "HEADER": "Error inesperado",
           "TEXT": "Ha ocurrido un error al intentar leer los datos de la configuración VPN"
@@ -455,7 +514,11 @@
         "RANGE_CUSTOM": "Personalizado",
         "FROM": "Desde",
         "TO": "Hasta",
-        "CLEAR": "Limpiar"
+        "CLEAR": "Limpiar",
+        "REFRESH": "Recargar datos",
+        "SHOW_IN_UTC": "Mostrar en UTC",
+        "TIMEZONE": "Las fechas y horas usan tu zona horaria local: {{ timezone }}.",
+        "TIMEZONE_UTC": "Las fechas y horas usan UTC."
       }
     }
   }
