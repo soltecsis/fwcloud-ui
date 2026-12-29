@@ -1012,7 +1012,8 @@
       "CLUSTER_LAPI_MACHINES": {
         "LABEL": "LAPI de clúster con máquinas Firewall Bouncer",
         "NOTICE": "{{master}} se instalará como LAPI. El resto de nodos del clúster se instalarán como máquinas con remediación Firewall Bouncer.",
-        "CANCEL_CONFIRM": "¿Cancelar esta instalación de CrowdSec en clúster? Se desinstalará la nueva LAPI maestra."
+        "CANCEL_CONFIRM": "¿Cancelar esta instalación de CrowdSec? Se desinstalará CrowdSec de los nodos donde se haya iniciado la instalación, incluido el maestro LAPI.",
+        "CANCEL_MACHINES_CONFIRM": "¿Cancelar esta instalación de CrowdSec? Se desinstalará CrowdSec de los nodos donde se haya iniciado la instalación."
       },
       "MACHINE": {
         "LABEL": "Máquina",
@@ -1881,6 +1882,15 @@
       "UNKNOWN_ERROR": "Error desconocido"
     },
     "MSG_PASSWORD": {
+      "REQUIREMENTS": "Incluye al menos un carácter de cada tipo.",
+      "LENGTH": "8-64 caracteres",
+      "UPPER": "Mayúscula",
+      "LOWER": "Minúscula",
+      "DIGIT": "Dígito",
+      "SYMBOL": "Símbolo",
+      "SUPPORTED": "Hay caracteres no admitidos",
+      "MISSING": "Falta",
+      "MET": "Cumplido",
       "NORMAL": "Normal",
       "PASS": "Por favor, introduzca una contraseña",
       "SAFE": "Segura",
@@ -3050,6 +3060,9 @@
     "VPN_PANEL": "Panel de VPN",
     "CLIENTS_LIST": {
       "TITLE": "Lista de clientes del servidor {{ protocol }} '{{ name }}'",
+      "SHOW_IN_UTC": "Mostrar en UTC",
+      "TIMEZONE": "Las fechas y horas usan tu zona horaria local: {{ timezone }}.",
+      "TIMEZONE_UTC": "Las fechas y horas usan UTC.",
       "COLUMNS": {
         "ENABLED": "Habilitado",
         "CREATED": "Creado",

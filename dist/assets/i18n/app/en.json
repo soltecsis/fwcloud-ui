@@ -779,7 +779,7 @@
       "COMPILE": "Compile",
       "SHOW": "Show policy script",
       "SCRIPT_HISTORY": "Policy script history",
-      "POLICY_COMPARE_CURRENT": "Compare with installed policy",
+      "POLICY_COMPARE_CURRENT": "Compare with installed",
       "POLICY_COMPARE_NO_INSTALLED": "There is no installed policy script to compare.",
       "POLICY_COMPARE_CLEANUP_ERROR": "Unable to remove the temporary policy script.",
       "SCRIPT_HISTORY_LOADING": "Loading policy script history...",
@@ -1010,9 +1010,10 @@
         "ENROLLMENT_KEY": "CrowdSec Console enrollment key (optional)"
       },
       "CLUSTER_LAPI_MACHINES": {
-        "LABEL": "Cluster LAPI with Firewall Bouncer Machines",
+        "LABEL": "LAPI only in master node",
         "NOTICE": "{{master}} will be installed as the LAPI. Every other Cluster node will be installed as a Machine with Firewall Bouncer remediation.",
-        "CANCEL_CONFIRM": "Cancel this Cluster CrowdSec installation? The new LAPI master will be uninstalled."
+        "CANCEL_CONFIRM": "Cancel this CrowdSec installation? CrowdSec will be uninstalled from the nodes where installation started, including the LAPI master.",
+        "CANCEL_MACHINES_CONFIRM": "Cancel this CrowdSec installation? CrowdSec will be uninstalled from nodes where installation started."
       },
       "MACHINE": {
         "LABEL": "Machine",
@@ -1880,6 +1881,15 @@
       "UNKNOWN_ERROR": "Unknown error"
     },
     "MSG_PASSWORD": {
+      "REQUIREMENTS": "Include at least one of each character type.",
+      "LENGTH": "8-64 characters",
+      "UPPER": "Uppercase",
+      "LOWER": "Lowercase",
+      "DIGIT": "Digit",
+      "SYMBOL": "Symbol",
+      "SUPPORTED": "Unsupported characters detected",
+      "MISSING": "Missing",
+      "MET": "Met",
       "NORMAL": "Normal",
       "PASS": "Please insert a password",
       "SAFE": "Secure",
@@ -3052,6 +3062,9 @@
     "VPN_PANEL": "VPN panel",
     "CLIENTS_LIST": {
       "TITLE": "Clients list for {{ protocol }} server '{{ name }}'",
+      "SHOW_IN_UTC": "Show in UTC",
+      "TIMEZONE": "Dates and times use your local timezone: {{ timezone }}.",
+      "TIMEZONE_UTC": "Dates and times use UTC.",
       "COLUMNS": {
         "ENABLED": "Enabled",
         "CREATED": "Created",

@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-12-29
+### Changed
+- Updated transitive dependencies `vite`, `hono` and `semver` to address npm security advisories.
+- The CrowdSec cluster installation option is now labeled `LAPI only in master node`.
+- The installed policy comparison option is now labeled `Compare with installed`.
+- Updated npm packages to the latest versions.
+
+### Fixed
+- The policy operation log confirmation timeout now resets when progress messages arrive after the API response.
+- User creation and password reset forms now show and enforce the API password requirements.
+- CrowdSec cluster installation retains retry and cancellation controls after master preparation, connectivity, or partial installation failures.
+- Cancelling an incomplete CrowdSec installation confirms the cleanup, reports failures, and avoids marking the plugin as successfully installed.
+
 
 ## [3.0.0] - 2026-12-14
 ### Added
